@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Fake News Detection</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+
+background: linear-gradient(135deg,#5f7dfc,#7e4edb);
+}
+
+
+.container{
+background:white;
+width:550px;
+padding:40px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+
+h2{
+background:#f1f1f1;
+padding:12px;
+border-radius:10px;
+margin-bottom:30px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+
+textarea{
+
+width:100%;
+height:120px;
+
+padding:12px;
+
+border-radius:10px;
+
+border:1px solid #ccc;
+
+font-size:15px;
+
+resize:none;
+
+box-shadow:0 3px 8px rgba(0,0,0,0.1);
+
+}
+
+
+button{
+
+margin-top:25px;
+
+padding:10px 25px;
+
+font-size:16px;
+
+border:none;
+
+border-radius:8px;
+
+background:#5f7dfc;
+
+color:white;
+
+cursor:pointer;
+
+box-shadow:0 4px 12px rgba(0,0,0,0.2);
+
+}
+
+
+button:hover{
+
+background:#4b64d6;
+
+}
+
+
+#result{
+
+margin-top:25px;
+
+font-size:22px;
+
+font-weight:bold;
+
+}
+
+
+.fake{
+color:red;
+}
+
+
+.real{
+color:green;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+<h2>Fake News Detection System</h2>
+
+<textarea id="news" placeholder="Enter news text here..."></textarea>
+
+<br>
+
+<button onclick="predictNews()">Check News</button>
+
+<div id="result"></div>
+
+</div>
+
+
+
+<script>
+
+async function predictNews(){
+
+const newsText = document.getElementById("news").value;
+
+const response = await fetch("/predict",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({news:newsText})
+
+});
+
+const data = await response.json();
+
+const resultDiv = document.getElementById("result");
+
+if(data.prediction === "Fake News"){
+
+resultDiv.innerHTML = "FAKE NEWS";
+
+resultDiv.className = "fake";
+
+}else{
+
+resultDiv.innerHTML = "REAL NEWS";
+
+resultDiv.className = "real";
+
+}
+
+
+/* Clear textbox automatically */
+
+document.getElementById("news").value="";
+
+}
+
+</script>
+
+
+</body>
+
+</html>
